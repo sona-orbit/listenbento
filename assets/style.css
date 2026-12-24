@@ -1,0 +1,95 @@
+/* 耳朵食堂：色碼照 App 的 Look/Paper.swift。紙底、墨色、細線；赭色只給站號與收藏。 */
+:root{color-scheme:light dark;--bg:#F6F3EC;--sheet:#FBFAF6;--fg:#1F1E1B;--fg2:#55534D;--mute:#6E6B63;--line:#D9D4C8;--faint:#E9E5DB;--ochre:#85562A;--wash:#F1E7D7;--learn:#2F4A3F}
+@media (prefers-color-scheme:dark){:root{--bg:#191816;--sheet:#211F1C;--fg:#ECE7DC;--fg2:#BDB8AD;--mute:#9C978C;--line:#3B3934;--faint:#2A2825;--ochre:#D4AA78;--wash:#322A1F;--learn:#AFC6BA}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"PingFang TC","Hiragino Sans","Apple SD Gothic Neo","Noto Sans TC",sans-serif;line-height:1.7;font-weight:400}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:300}
+p,li{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+img{max-width:100%;height:auto}
+.top,.foot,main>section,article.doc,main>article{max-width:68rem;margin:0 auto;padding-inline:1.5rem}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:1.25rem}
+.top nav a{font-size:.9375rem;color:var(--fg2);text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:500;letter-spacing:.01em}
+.brand img{border-radius:22%}
+.kicker{margin:0 0 1rem;color:var(--mute);font-size:.8125rem;letter-spacing:.12em}
+.lang-en .kicker,.lang-es .kicker,.lang-de .kicker,.lang-fr .kicker,.lang-pt-BR .kicker,.lang-vi .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem}
+
+.hero{text-align:center;padding-block:4.5rem 0}
+.hero h1{font-size:clamp(2.5rem,1.2rem + 6vw,5.5rem);line-height:1.12;letter-spacing:-.01em;max-width:14em;margin-inline:auto}
+.lang-en .hero h1,.lang-es .hero h1,.lang-de .hero h1,.lang-fr .hero h1,.lang-pt-BR .hero h1,.lang-vi .hero h1{letter-spacing:-.03em;line-height:1}
+.lead{color:var(--fg2);font-size:1.125rem;max-width:34rem;margin:1.75rem auto 0}
+.hero .badge{display:inline-block;margin-top:2rem}
+.phone{width:min(20rem,74vw);margin:3.5rem auto 0;border:1px solid var(--line);border-radius:2.6rem;padding:.55rem;background:var(--sheet)}
+.phone .shot{display:block;border-radius:2.1rem;width:100%}
+.hero .phone{margin-bottom:-1px;border-bottom:0;border-radius:2.6rem 2.6rem 0 0;padding-bottom:0;max-height:30rem;overflow:hidden}
+.hero .phone .shot{border-radius:2.1rem 2.1rem 0 0}
+
+.stations{display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:5rem;border-top:1px solid var(--line);padding-block:1rem 4rem}
+.step{padding-block:7rem;border-bottom:1px solid var(--faint);min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.step:last-child{border-bottom:0}
+.step .num{margin:0 0 1.25rem;font-size:4.5rem;line-height:1;font-weight:200;color:var(--ochre);font-variant-numeric:tabular-nums}
+.step .kicker{margin-bottom:.5rem}
+.step h3{font-size:clamp(1.75rem,1.2rem + 2vw,2.75rem);line-height:1.2}
+.step p:last-of-type{color:var(--fg2);max-width:30rem;margin:1.25rem 0 0;font-size:1.0625rem}
+.step .inline{display:none}
+.stage{position:relative}
+.stage .phone{position:sticky;top:max(1.5rem,calc(50vh - 23.5rem));margin:7rem 0 0;width:100%}
+.stage .layer{position:absolute;top:.55rem;left:.55rem;width:calc(100% - 1.1rem);height:auto;opacity:0;transition:opacity .5s ease}
+.stage .layer:first-child{position:relative;top:auto;left:auto;width:100%}
+.stage .layer.on{opacity:1}
+
+.try{border-top:1px solid var(--line);padding-block:6rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4rem;align-items:start}
+.try h2,.calm h2,.end h2{font-size:clamp(1.75rem,1.2rem + 2vw,2.75rem);line-height:1.2}
+.bench{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:1.75rem}
+.say{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--fg);background:none;color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.slots{min-height:6.5rem;border-bottom:1px solid var(--line);margin-block:1.25rem;padding-bottom:1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-content:flex-end}
+.tiles{display:flex;flex-wrap:wrap;gap:.5rem;min-height:6.5rem;align-content:flex-start}
+.tile{font:inherit;font-size:1.0625rem;color:var(--fg);background:var(--bg);border:1px solid var(--fg);border-radius:3px;padding:.5rem .85rem;min-height:2.75rem;cursor:pointer}
+.tile:focus-visible,.say:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.tiles .tile[hidden]{display:none}
+.verdict{margin:1rem 0 0;min-height:1.7em;color:var(--learn);font-size:.9375rem}
+.verdict.miss{color:var(--ochre)}
+
+.calm{border-top:1px solid var(--line);padding-block:6rem;display:grid;grid-template-columns:minmax(0,1fr) 18rem;gap:4rem;align-items:center}
+.calm ul{list-style:none;margin:2.5rem 0 0;padding:0;max-width:34rem}
+.calm li{padding:1.1rem 0;border-top:1px solid var(--faint);color:var(--fg2)}
+.calm li:last-child{border-bottom:1px solid var(--faint)}
+.phone.small{width:100%;margin:0}
+
+.end{border-top:1px solid var(--line);text-align:center;padding-block:6rem}
+.end img{border-radius:22%;margin-bottom:1.75rem}
+.end .badge{display:inline-block;margin-top:2rem}
+.end p{margin:1.75rem 0 0;color:var(--mute);font-size:.9375rem}
+
+article h1{font-size:clamp(1.75rem,1.3rem + 2vw,2.5rem);line-height:1.2;padding-top:3rem}
+article h2{font-size:1.125rem;font-weight:500;margin-top:2.25em;padding-top:1.25em;border-top:1px solid var(--faint)}
+article p{color:var(--fg2);max-width:42rem}
+.date{color:var(--mute);font-size:.875rem}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:.875rem;padding-block:2rem 3rem;margin-top:4rem}
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
+.foot .brand{color:var(--fg)}
+.foot nav,.langs{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem}
+.foot nav a,.langs a{text-decoration:none}
+.foot nav a:hover,.langs a:hover,.top nav a:hover{text-decoration:underline}
+.langs b{color:var(--fg);font-weight:500}
+.copy{margin:1.5rem 0 .75rem}
+
+@media (prefers-reduced-motion:no-preference){
+ .js .reveal{opacity:0;transform:translateY(1rem);transition:opacity .7s ease,transform .7s ease}
+ .js .reveal.seen{opacity:1;transform:none}
+ .tile{transition:background-color .15s ease}
+}
+@media (max-width:52rem){
+ .hero{padding-top:2.5rem}
+ .stations{display:block;padding-bottom:0}
+ .stage{display:none}
+ .step{min-height:0;padding-block:3.5rem}
+ .step .num{font-size:3.25rem}
+ .step .inline{display:block;width:min(17rem,70vw);margin:2.25rem auto 0;border:1px solid var(--line);border-radius:1.6rem}
+ .try,.calm{grid-template-columns:1fr;gap:2.5rem;padding-block:4rem}
+ .phone.small{width:min(17rem,70vw);margin-inline:auto}
+ .end{padding-block:4rem}
+}
