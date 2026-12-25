@@ -16,15 +16,17 @@
   all('.reveal').forEach(function (el) { seen ? seen.observe(el) : el.classList.add('seen'); });
 
   // 首屏：點便當的一格，手機換成那一站；再點一次回到首頁畫面
-  var layers = all('.hero-phone .layer'), spots = all('.spot');
+  var layers = all('.hero-phone .layer'), spots = all('.spot'), pinned = 0;
   function show(n) {
     layers.forEach(function (l, i) { l.classList.toggle('on', i === n); });
     spots.forEach(function (s) { s.classList.toggle('on', Number(s.getAttribute('data-layer')) === n); });
   }
+  // 滑過只是預覽，點了才固定；固定的那格再點一次才回首頁畫面（觸控的點一下會先送 mouseenter，不能拿「現在亮著」當依據）
   spots.forEach(function (s) {
     var n = Number(s.getAttribute('data-layer'));
-    s.addEventListener('click', function () { show(s.classList.contains('on') ? 0 : n); });
+    s.addEventListener('click', function () { pinned = pinned === n ? 0 : n; show(pinned); });
     s.addEventListener('mouseenter', function () { show(n); });
+    s.addEventListener('mouseleave', function () { show(pinned); });
   });
 
   // 一份怎麼排
@@ -92,10 +94,12 @@
       var sec = (at / N * 2.9).toFixed(1), pauses = (at > 18 ? 1 : 0) + (at > 39 ? 1 : 0);
       var fs = box.getAttribute('data-fmt-sec');
       function secs(x) { return fs.replace('%.1f', x); }
+      // App 裡西方語系用兩個空白隔開「原音／你」，網頁會把連續空白併成一個，所以換成間隔號
+      function gap(t) { return t.replace(/ {2,}/g, ' · '); }
       box.querySelector('.m-len').textContent = box.getAttribute('data-len') + '　' +
-        box.getAttribute('data-fmt-len').replace('%@', secs(origSec.toFixed(1))).replace('%@', secs(sec));
+        gap(box.getAttribute('data-fmt-len')).replace('%@', secs(origSec.toFixed(1))).replace('%@', secs(sec));
       box.querySelector('.m-pause').textContent = box.getAttribute('data-pause') + '　' +
-        box.getAttribute('data-fmt-pause').replace(/%(\d\$)?lld/, '1').replace(/%(\d\$)?lld/, String(pauses));
+        gap(box.getAttribute('data-fmt-pause')).replace(/%(\d\$)?lld/, '1').replace(/%(\d\$)?lld/, String(pauses));
       measure.hidden = false;
     }
     function start(ev) {
